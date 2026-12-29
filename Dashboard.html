@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DSU Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>DSU <span>Admin</span></h2>
+            <p>Computer Science Department</p>
+        </div>
+
+        <nav>
+
+            <a href="#" class="active">
+                Dashboard
+            </a>
+
+            <a href="#applications">
+                Applications
+            </a>
+
+            <a href="#contacts">
+                Contact Enquiries
+            </a>
+
+            <a href="admission.html">
+                Admission Website
+            </a>
+
+            <a href="contact.html">
+                Contact Website
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>DSU Management System</p>
+            <small>Local Demo Version</small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+    <main class="main-content">
+
+        <!-- Top Header -->
+        <header class="topbar">
+
+            <div>
+                <h1>Admission Dashboard</h1>
+                <p>Welcome to the administration panel.</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="profile-icon">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Applications</p>
+                <h2 id="totalStudents">0</h2>
+                <span>All submitted applications</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Applications</p>
+                <h2 id="pendingStudents">0</h2>
+                <span>Waiting for review</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Approved Applications</p>
+                <h2 id="approvedStudents">0</h2>
+                <span>Approved records</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Rejected Applications</p>
+                <h2 id="rejectedStudents">0</h2>
+                <span>Rejected records</span>
+            </div>
+
+        </section>
+
+
+        <!-- Applications Section -->
+        <section class="applications" id="applications">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Admission Applications</h2>
+                    <p>Manage and review student applications.</p>
+                </div>
+
+                <button onclick="exportCSV()"
+                        class="export-btn">
+                    Export CSV
+                </button>
+
+            </div>
+
+
+            <!-- Search and Filter -->
+            <div class="toolbar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by name, email or phone..."
+                >
+
+                <select id="statusFilter">
+
+                    <option value="All">All Applications</option>
+
+                    <option value="Pending">Pending</option>
+
+                    <option value="Approved">Approved</option>
+
+                    <option value="Rejected">Rejected</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Student Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Program</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="studentTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No applications found.
+            </p>
+
+        </section>
+
+
+        <!-- CONTACT ENQUIRIES SECTION -->
+        <section class="applications" id="contacts">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Contact Enquiries</h2>
+                    <p>Manage messages submitted through the contact page.</p>
+                </div>
+
+                <button onclick="exportContactsCSV()"
+                        class="export-btn">
+                    Export Contacts CSV
+                </button>
+
+            </div>
+
+
+            <!-- Contact Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Enquiries</p>
+                    <h2 id="totalContacts">0</h2>
+                    <span>All received messages</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>New Messages</p>
+                    <h2 id="newContacts">0</h2>
+                    <span>Not yet reviewed</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Read Messages</p>
+                    <h2 id="readContacts">0</h2>
+                    <span>Already reviewed</span>
+                </div>
+
+            </section>
+
+
+            <!-- Contact Search -->
+            <div class="toolbar">
+
+                <input
+                    type="text"
+                    id="contactSearch"
+                    placeholder="Search by name, email or subject..."
+                >
+
+                <select id="contactStatusFilter">
+
+                    <option value="All">All Messages</option>
+
+                    <option value="New">New</option>
+
+                    <option value="Read">Read</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Contact Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="contactTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="contactEmptyMessage" class="empty-message">
+                No contact enquiries found.
+            </p>
+
+        </section>
+
+
+        <!-- Student Details Modal -->
+        <div class="modal" id="studentModal">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2>Student Information</h2>
+
+                    <button onclick="closeModal()">
+                        &times;
+                    </button>
+
+                </div>
+
+                <div id="studentDetails"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Contact Details Modal -->
+        <div class="modal" id="contactModal">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2>Contact Enquiry Details</h2>
+
+                    <button onclick="closeContactModal()">
+                        &times;
+                    </button>
+
+                </div>
+
+                <div id="contactDetails"></div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="js/admin.js"></script>
+
+</body>
+</html>
