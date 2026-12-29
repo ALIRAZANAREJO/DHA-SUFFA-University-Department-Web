@@ -8,6 +8,7 @@
     <title>Computer Science | DHA Suffa University</title>
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="adminpass.css">
     <style>
         /* INTERNAL CSS — home page-only details */
         .hero-kicker { display: inline-flex; align-items: center; gap: 9px; }
@@ -45,7 +46,15 @@
                 <a href="contact.html">Contact</a>
             </nav>
 
-            <a class="header-cta" href="admission.html">Apply now <span aria-hidden="true">↗</span></a>
+<div class="header-actions">
+
+    <a class="admin-access-btn" href="#" id="adminAccessBtn">
+        <span>⚙</span> Admin
+    </a>
+
+    <a class="header-cta" href="admission.html">
+        Apply now <span aria-hidden="true">↗</span>
+    </a>
         </div>
     </header>
 
@@ -204,6 +213,119 @@
         </div>
     </footer>
 
+<!-- =================================
+     ADMIN LOGIN POPUP
+================================= -->
+
+<div class="admin-login-overlay" id="adminLoginOverlay">
+
+    <div class="admin-login-box">
+
+        <button class="admin-close-btn" id="closeAdminLogin">
+            &times;
+        </button>
+
+        <div class="admin-login-icon">⚙</div>
+
+        <p class="eyebrow">DSU MANAGEMENT</p>
+
+        <h2>Admin <span>Access</span></h2>
+
+        <p class="admin-login-description">
+            Enter your administrator password to continue.
+        </p>
+
+
+        <!-- Login Form -->
+        <form id="adminLoginForm">
+
+            <label for="adminPassword">
+                Administrator Password
+            </label>
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit" class="admin-login-submit">
+                Access Dashboard →
+            </button>
+
+        </form>
+
+
+        <p id="adminLoginMessage"></p>
+
+
+        <!-- Change Password Option -->
+        <button class="change-password-link" id="showChangePassword">
+            Change administrator password
+        </button>
+
+
+        <!-- Change Password Form -->
+        <form id="changePasswordForm" hidden>
+
+            <label for="currentAdminPassword">
+                Current Password
+            </label>
+
+            <input
+                type="password"
+                id="currentAdminPassword"
+                required
+            >
+
+            <label for="newAdminPassword">
+                New Password
+            </label>
+
+            <input
+                type="password"
+                id="newAdminPassword"
+                minlength="6"
+                required
+            >
+
+            <label for="confirmAdminPassword">
+                Confirm New Password
+            </label>
+
+            <input
+                type="password"
+                id="confirmAdminPassword"
+                minlength="6"
+                required
+            >
+
+            <button type="submit" class="admin-login-submit">
+                Update Password
+            </button>
+
+            <button
+                type="button"
+                class="change-password-link"
+                id="backToLogin">
+                Back to Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="./app.js"></script>
+<script src="./admin-access.js"></script>
+
+</body>
+</html>
+
     <script src="./app.js"></script>
+    <script src="./js/adminAcces.js"></script>
 </body>
 </html>
